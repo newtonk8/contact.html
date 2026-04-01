@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Survey</title>
+    <style>
+        /* Google Forms Style Styling */
+        body { background-color: #f0ebf8; font-family: 'Roboto', Arial, sans-serif; display: flex; justify-content: center; padding: 20px; color: #202124; }
+        .container { width: 100%; max-width: 640px; }
+        
+        .header-card { background: white; border-radius: 8px; border-top: 10px solid #673ab7; padding: 24px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card { background: white; border-radius: 8px; padding: 24px; margin-bottom: 12px; border: 1px solid #dadce0; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        
+        h1 { margin: 0 0 8px; font-size: 32px; font-weight: 400; }
+        .description { font-size: 14px; margin-bottom: 10px; }
+        .question { font-size: 16px; margin-bottom: 18px; font-weight: 500; display: block; }
+        
+        /* Radio Button Styling */
+        .option { margin-bottom: 12px; display: flex; align-items: center; cursor: pointer; font-size: 14px; }
+        input[type="radio"] { margin-right: 12px; width: 18px; height: 18px; cursor: pointer; accent-color: #673ab7; }
+        
+        /* Textarea Styling */
+        textarea { width: 100%; border: none; border-bottom: 1px solid #dadce0; outline: none; font-size: 14px; padding: 8px 0; transition: border-color 0.3s; resize: none; }
+        textarea:focus { border-bottom: 2px solid #673ab7; }
+        
+        /* Buttons */
+        .form-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        button { background-color: #673ab7; color: white; border: none; padding: 10px 24px; border-radius: 4px; font-weight: 500; cursor: pointer; font-size: 14px; }
+        button:hover { background-color: #512da8; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+        
+        #status { font-size: 14px; color: #1e8e3e; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="productSurvey">
+        <div class="header-card">
+            <h1>Customer Feedback</h1>
+            <div class="description">Thank you for your recent purchase! Please take a moment to tell us about your experience.</div>
+        </div>
+
+        <div class="card">
+            <label class="question">How satisfied are you with the product quality?</label>
+            <label class="option"><input type="radio" name="quality" value="Very Satisfied" required> Very Satisfied</label>
+            <label class="option"><input type="radio" name="quality" value="Satisfied"> Satisfied</label>
+            <label class="option"><input type="radio" name="quality" value="Neutral"> Neutral</label>
+            <label class="option"><input type="radio" name="quality" value="Unsatisfied"> Unsatisfied</label>
+        </div>
+
+        <div class="card">
+            <label class="question">How would you rate the speed of delivery?</label>
+            <label class="option"><input type="radio" name="delivery" value="Fast" required> Faster than expected</label>
+            <label class="option"><input type="radio" name="delivery" value="On Time"> On time</label>
+            <label class="option"><input type="radio" name="delivery" value="Slow"> Slower than expected</label>
+        </div>
+
+        <div class="card">
+            <label class="question">Would you recommend our products to others?</label>
+            <label class="option"><input type="radio" name="recommend" value="Yes" required> Yes, definitely</label>
+            <label class="option"><input type="radio" name="recommend" value="Maybe"> Maybe</label>
+            <label class="option"><input type="radio" name="recommend" value="No"> No</label>
+        </div>
+
+        <div class="card">
+            <label class="question">Do you have any other comments or suggestions?</label>
+            <textarea name="feedback" placeholder="Your answer" rows="1"></textarea>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" id="submitBtn">Submit</button>
+            <div id="status"></div>
+        </div>
+    </form>
+</div>
+
+<script>
+    // YOUR LIVE GOOGLE SCRIPT URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxOH2ZCVaOZJpwh5xCz4codNrc_bWRM2LfTH59d-Wz8sk5MzVdoCIxDvzDEeY29UZk/exec';
+    const form = document.getElementById('productSurvey');
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        status.style.color = "#202124";
+        status.innerHTML = "Submitting...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                status.innerHTML = "✓ Response recorded. Thank you!";
+                status.style.color = "#1e8e3e";
+                form.reset();
+                btn.disabled = false;
+            })
+            .catch(error => {
+                status.innerHTML = "Error! Please try again.";
+                status.style.color = "#d93025";
+                btn.disabled = false;
+                console.error('Error!', error.message);
+            });
+    });
+</script>
+
+</body>
+</html>
